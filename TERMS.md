@@ -18,7 +18,7 @@ you have used, and when it resets, by signing in with logins you already have.
 ## 2. Unofficial and unaffiliated
 
 The app is an independent project. It is **not** affiliated with, authorized by,
-endorsed by or sponsored by Anthropic, OpenAI, xAI, Anysphere or OpenRouter.
+endorsed by or sponsored by Anthropic, OpenAI, GitHub, xAI, Anysphere or OpenRouter.
 Provider names and marks belong to their respective owners and are used here only
 to describe the services the app interoperates with.
 
@@ -35,6 +35,7 @@ use could be inconsistent with a provider's terms.
   with each provider's terms** — for example
   [Anthropic's](https://www.anthropic.com/legal),
   [OpenAI's](https://openai.com/policies/terms-of-use),
+  [GitHub's](https://docs.github.com/site-policy/github-terms/github-terms-of-service),
   [xAI's](https://x.ai/legal), Anysphere's and OpenRouter's. Using unofficial
   interfaces may be inconsistent with those agreements; you use the app at your
   own discretion and risk.

@@ -11,6 +11,7 @@ struct ProviderConnectRow: View {
     @EnvironmentObject private var store: UsageStore
     @StateObject private var model = ConnectRowModel()
     @State private var showKeySheet = false
+    @State private var showDeviceCodeSheet = false
 
     /// Deliberately `realConnected`: while the demo is on, `connected` lists the
     /// sample providers, and a row must never claim a service is signed in.
@@ -77,6 +78,9 @@ struct ProviderConnectRow: View {
                 await model.connectKey(provider: provider, key: key, store: store)
             }
         }
+        .sheet(isPresented: $showDeviceCodeSheet) {
+            DeviceCodeView(provider: provider)
+        }
     }
 
     private var statusText: String {
@@ -93,6 +97,7 @@ struct ProviderConnectRow: View {
         case .oauth: return "Sign in with your account"
         case .browserPoll: return "Approve in your browser"
         case .apiKey: return "Paste an API key"
+        case .deviceCode: return "Sign in with a code"
         }
     }
 
@@ -104,6 +109,8 @@ struct ProviderConnectRow: View {
             Task { await model.connectBrowserPoll(provider: provider, store: store) }
         case .apiKey:
             showKeySheet = true
+        case .deviceCode:
+            showDeviceCodeSheet = true
         }
     }
 }

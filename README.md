@@ -4,12 +4,12 @@
 [![Platform](https://img.shields.io/badge/platform-iOS%2017%2B-lightgrey.svg)](#build)
 [![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-buy%20me%20a%20coffee-ffdd00.svg)](https://buymeacoffee.com/stavrop)
 
-See how much of your **Claude**, **ChatGPT**, **Grok**, **Cursor** and
-**OpenRouter** allowance you've used — and when each one resets — without opening
+See how much of your **Claude**, **ChatGPT**, **GitHub Copilot**, **Grok**,
+**Cursor** and **OpenRouter** allowance you've used — and when each one resets — without opening
 a single dashboard. iPhone app with configurable Home Screen and Lock Screen
 widgets.
 
-> **Unofficial — not affiliated with Anthropic, OpenAI, xAI, Anysphere or
+> **Unofficial — not affiliated with Anthropic, OpenAI, GitHub, xAI, Anysphere or
 > OpenRouter.** It reads **undocumented** usage endpoints and reuses the public
 > OAuth clients that each provider's own CLI uses, so it may break at any time and
 > could conflict with a provider's terms of service. Use it **at your own risk**.
@@ -22,8 +22,8 @@ Every provider shows your remaining quota somewhere, and it's somewhere differen
 every time. This puts them on one screen and one widget.
 
 There's also a macOS sibling — [**AI Usage
-Monitor**](https://github.com/stavrop/ai-usage-monitor), a menu bar app for Claude
-and ChatGPT. It works differently: it reads credentials your desktop CLIs already
+Monitor**](https://github.com/stavrop/ai-usage-monitor), a menu bar app for Claude,
+ChatGPT and Copilot. It works differently: it reads credentials your desktop CLIs already
 wrote, while this app signs in itself, because a phone has no `~/.claude` to read.
 
 ## Privacy
@@ -43,9 +43,14 @@ provider is asked for.
 |---|---|---|---|
 | **Claude** | Loopback OAuth (PKCE) | `api.anthropic.com/api/oauth/usage` | Verified |
 | **ChatGPT** | Loopback OAuth (PKCE), port 1455 | `chatgpt.com/backend-api/wham/usage` | Verified |
+| **Copilot** | GitHub device code | `api.github.com/copilot_internal/user` | Verified |
 | **Grok** | Loopback OAuth (PKCE) | `cli-chat-proxy.grok.com/v1/billing` | Untested |
 | **Cursor** | Browser approve + poll | `cursor.com/api/usage-summary` | Untested |
 | **OpenRouter** | API key | `openrouter.ai/api/v1/key` | Officially documented |
+
+Copilot shows the monthly quotas your plan meters: premium requests on paid plans,
+chat and completions on Copilot Free. Quotas a plan leaves unlimited are not
+shown.
 
 Only OpenRouter has a supported, documented API. The rest are reverse-engineered
 from each provider's own CLI, and Cursor most speculatively of all. Issues and
@@ -71,6 +76,17 @@ Two constraints shape it:
    [`Shared/LoopbackServer.swift`](Shared/LoopbackServer.swift) binds a loopback
    port and serves the redirect itself, exactly as the CLIs do. It is bound to
    127.0.0.1 only and lives for one sign-in attempt.
+
+### GitHub Copilot: device code
+
+Copilot uses GitHub's OAuth device flow (RFC 8628) with the public client id of
+the Copilot editor plugins (`Iv1.b507a08c87ecfe98`, the same one copilot.vim
+uses). The app shows a short code and copies it, opens
+`github.com/login/device` in `ASWebAuthenticationSession`, and polls
+`github.com/login/oauth/access_token` until the user approves "GitHub Copilot
+Plugin". Closing Safari stops the poll; the code stays valid for 15 minutes.
+The client is a GitHub App, so the token carries no OAuth scopes and has no
+refresh cycle. A token for an account without Copilot is discarded at connect.
 
 ### Scopes are kept minimal
 
@@ -190,9 +206,10 @@ Widget/         both widgets
 
 Adding a provider means conforming to `UsageProvider` and adding a `ProviderID`
 case — onboarding, Settings, the dashboard and the widgets all enumerate the
-registry. Three auth styles are supported: `.oauth` (loopback PKCE),
+registry. Four auth styles are supported: `.oauth` (loopback PKCE),
 `.browserPoll` (approve in the browser, then poll — Cursor has no redirect to
-catch) and `.apiKey`.
+catch), `.deviceCode` (enter a code on the provider's page, then poll — GitHub
+Copilot) and `.apiKey`.
 
 ## Notes
 

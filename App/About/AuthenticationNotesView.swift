@@ -65,7 +65,7 @@ struct AuthenticationNotesView: View {
 
             Section {
                 Text("An independent app. Not affiliated with, endorsed by, or "
-                   + "sponsored by Anthropic, OpenAI, xAI, Anysphere or OpenRouter. "
+                   + "sponsored by Anthropic, OpenAI, GitHub, xAI, Anysphere or OpenRouter. "
                    + "Provider names identify only the services you choose to connect.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -91,6 +91,10 @@ struct AuthenticationNotesView: View {
         case .cursor:
             return "You approve the connection on Cursor's own login page, which "
                  + "hands back a token. No OAuth scopes are involved."
+        case .copilot:
+            return "The app shows a short code. You enter it on GitHub's own device "
+                 + "sign-in page in Safari and approve \"GitHub Copilot Plugin\" — "
+                 + "the same step as signing in to Copilot in Vim, JetBrains or Xcode."
         case .openrouter:
             return "You paste an API key you created in your OpenRouter dashboard. "
                  + "No sign-in and no browser step."
@@ -100,7 +104,7 @@ struct AuthenticationNotesView: View {
     private static func scopes(for id: ProviderID) -> String? {
         switch ProviderRegistry.provider(id).auth {
         case .oauth(let config): return config.scopes
-        case .browserPoll, .apiKey: return nil
+        case .browserPoll, .apiKey, .deviceCode: return nil
         }
     }
 
@@ -118,6 +122,10 @@ struct AuthenticationNotesView: View {
                  + "it connected. Used only to read your usage and plan."
         case .cursor:
             return "The token is used only to read your Cursor usage."
+        case .copilot:
+            return "Copilot's sign-in client is a GitHub App, so the token carries no "
+                 + "OAuth scopes and can only do what the Copilot plugin can. It is "
+                 + "used only to read your Copilot quota."
         case .openrouter:
             return "The key is used only to read your credit limit and balance. "
                  + "OpenRouter is the one provider here with a documented usage API."

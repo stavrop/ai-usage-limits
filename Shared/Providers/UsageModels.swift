@@ -12,6 +12,7 @@ enum ProviderID: String, Codable, CaseIterable, Sendable {
     case openrouter
     case xai
     case cursor
+    case copilot
 
     var displayName: String {
         switch self {
@@ -20,6 +21,7 @@ enum ProviderID: String, Codable, CaseIterable, Sendable {
         case .openrouter: return "OpenRouter"
         case .xai: return "Grok"
         case .cursor: return "Cursor"
+        case .copilot: return "Copilot"
         }
     }
 
@@ -31,6 +33,7 @@ enum ProviderID: String, Codable, CaseIterable, Sendable {
         case .openrouter: return "OR"
         case .xai: return "Gr"
         case .cursor: return "Cu"
+        case .copilot: return "Cp"
         }
     }
 
@@ -41,6 +44,7 @@ enum ProviderID: String, Codable, CaseIterable, Sendable {
         case .openrouter: return "arrow.triangle.branch"
         case .xai: return "bolt.circle"
         case .cursor: return "cursorarrow.rays"
+        case .copilot: return "chevron.left.forwardslash.chevron.right"
         }
     }
 
@@ -51,11 +55,12 @@ enum ProviderID: String, Codable, CaseIterable, Sendable {
         case .openrouter: return .indigo
         case .xai: return .primary
         case .cursor: return .pink
+        case .copilot: return .purple
         }
     }
 
     /// Order shown in lists.
-    static let displayOrder: [ProviderID] = [.anthropic, .openai, .xai, .cursor, .openrouter]
+    static let displayOrder: [ProviderID] = [.anthropic, .openai, .copilot, .xai, .cursor, .openrouter]
 }
 
 /// One rate-limit or quota window.

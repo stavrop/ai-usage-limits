@@ -65,7 +65,7 @@ struct AboutView: View {
 
                 Section {
                     Text("An independent app. Not affiliated with, endorsed by, or "
-                       + "sponsored by Anthropic, OpenAI, xAI, Anysphere or "
+                       + "sponsored by Anthropic, OpenAI, GitHub, xAI, Anysphere or "
                        + "OpenRouter. Some usage endpoints are undocumented and may "
                        + "change without notice.")
                         .font(.caption2)

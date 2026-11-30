@@ -5,7 +5,19 @@ All notable changes to AI Usage Limits are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2] - unreleased
+## [1.3] - unreleased
+
+### Added
+- **GitHub Copilot.** Connect with a short code on GitHub's own sign-in page
+  (the OAuth device flow, using the public Copilot editor plugin client). Shows the
+  monthly quotas your plan meters — premium requests on paid plans, chat and
+  completions on Copilot Free — with used/total counts, overage and the reset
+  date, in the dashboard and both widgets. Usage comes from
+  `api.github.com/copilot_internal/user`. A GitHub account without Copilot is
+  refused at connect rather than shown as an empty card.
+- The demo includes a sample Copilot card.
+
+## [1.2] - 2026-10-01
 
 ### Changed
 - The privacy policy and terms now live on https://www.georgiosstavropoulos.com (`/privacy#ai-usage-limits`, `/terms#ai-usage-limits`); the old `docs/privacy.html` and `docs/terms.html` redirect there. `docs/build.py` regenerates those pages from `PRIVACY.md` and `TERMS.md`, so re-apply the redirect if you run it.

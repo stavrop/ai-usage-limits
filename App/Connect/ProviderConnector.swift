@@ -98,6 +98,38 @@ final class ProviderConnector: NSObject, ASWebAuthenticationPresentationContextP
         try await cursor.completeLogin(pending)
     }
 
+    /// Device-code sign-in (GitHub Copilot): opens the provider's code-entry page
+    /// in Safari and polls until the user approves there. The caller shows the
+    /// code first and copies it to the pasteboard, so it can be pasted straight
+    /// into the page. Keeps the token only if a usage read with it succeeds.
+    func connectDeviceCode(provider: any UsageProvider,
+                           pending: CopilotProvider.PendingLogin) async throws {
+        guard let copilot = provider as? CopilotProvider else { throw ConnectError.notSupported }
+
+        // Closing the Safari sheet stops the poll, so the caller can offer to
+        // reopen the page; the code itself stays valid until it expires.
+        let poll = Task { try await copilot.completeLogin(pending) }
+        let session = ASWebAuthenticationSession(
+            url: pending.verificationURL,
+            callbackURLScheme: "aiusagemonitor"
+        ) { _, _ in poll.cancel() }
+        session.presentationContextProvider = self
+        session.prefersEphemeralWebBrowserSession = false
+
+        self.session = session
+        guard session.start() else { poll.cancel(); throw ConnectError.cannotPresent }
+        defer { session.cancel(); self.session = nil }
+
+        try await poll.value
+        do {
+            _ = try await copilot.fetchUsage(allowRefresh: false)
+        } catch {
+            // A token for an account without Copilot is no use to keep.
+            CredentialStore.clear(copilot.id)
+            throw error
+        }
+    }
+
     /// Stores and verifies a pasted API key, keeping it only if it works.
     func connectAPIKey(provider: any UsageProvider, key: String) async throws {
         if let openRouter = provider as? OpenRouterProvider {

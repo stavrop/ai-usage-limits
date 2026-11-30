@@ -12,6 +12,18 @@ enum AuthKind: Sendable {
     /// endpoint until a token is issued. Cursor works this way — there is no
     /// redirect back, so there is nothing for a loopback listener to catch.
     case browserPoll(BrowserPollConfig)
+    /// OAuth device flow (RFC 8628): the app shows a short code, the user enters
+    /// it on the provider's page, and the app polls for the token. GitHub
+    /// Copilot works this way.
+    case deviceCode(DeviceCodeConfig)
+}
+
+struct DeviceCodeConfig: Sendable {
+    /// Where the user types the code. The live value comes from the provider's
+    /// device-code response; this is the fallback and what the UI names.
+    var verificationURL: String
+    /// Give up after this long (GitHub codes live 15 minutes).
+    var timeout: TimeInterval
 }
 
 struct OAuthConfig: Sendable {
@@ -109,6 +121,7 @@ enum ProviderRegistry {
         OpenAIProvider(),
         GrokProvider(),
         CursorProvider(),
+        CopilotProvider(),
         OpenRouterProvider(),
     ]
 

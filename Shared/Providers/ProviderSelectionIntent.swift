@@ -13,6 +13,7 @@ enum WidgetProviderChoice: String, AppEnum, CaseIterable {
     case openai
     case xai
     case cursor
+    case copilot
     case openrouter
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
@@ -27,6 +28,7 @@ enum WidgetProviderChoice: String, AppEnum, CaseIterable {
             .openai: DisplayRepresentation(title: "ChatGPT"),
             .xai: DisplayRepresentation(title: "Grok"),
             .cursor: DisplayRepresentation(title: "Cursor"),
+            .copilot: DisplayRepresentation(title: "Copilot"),
             .openrouter: DisplayRepresentation(title: "OpenRouter"),
         ]
     }
@@ -39,6 +41,7 @@ enum WidgetProviderChoice: String, AppEnum, CaseIterable {
         case .openai: return .openai
         case .xai: return .xai
         case .cursor: return .cursor
+        case .copilot: return .copilot
         case .openrouter: return .openrouter
         }
     }
@@ -71,6 +74,7 @@ enum SingleProviderChoice: String, AppEnum, CaseIterable {
     case openai
     case xai
     case cursor
+    case copilot
     case openrouter
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
@@ -83,6 +87,7 @@ enum SingleProviderChoice: String, AppEnum, CaseIterable {
             .openai: DisplayRepresentation(title: "ChatGPT"),
             .xai: DisplayRepresentation(title: "Grok"),
             .cursor: DisplayRepresentation(title: "Cursor"),
+            .copilot: DisplayRepresentation(title: "Copilot"),
             .openrouter: DisplayRepresentation(title: "OpenRouter"),
         ]
     }
@@ -93,6 +98,7 @@ enum SingleProviderChoice: String, AppEnum, CaseIterable {
         case .openai: return .openai
         case .xai: return .xai
         case .cursor: return .cursor
+        case .copilot: return .copilot
         case .openrouter: return .openrouter
         }
     }

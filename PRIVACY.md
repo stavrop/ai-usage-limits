@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-**AI Usage Limits** (iOS) — last updated 2026-08-25
+**AI Usage Limits** (iOS) — last updated 2026-11-30
 
 > Hosted version: <https://stavrop.github.io/ai-usage-limits/privacy.html>
 > (This Markdown file is the source; run `python3 docs/build.py` after editing.)
@@ -39,6 +39,11 @@ token the provider issues after you approve.
 For providers that use an API key (OpenRouter), you paste a key you created in
 that provider's dashboard.
 
+For GitHub Copilot, the app shows a short code; you enter it on GitHub's own
+device sign-in page (`github.com/login/device`) in Safari and approve "GitHub
+Copilot Plugin". The token GitHub issues carries no OAuth scopes and is used only
+to read your Copilot quota.
+
 **The approval screen names the provider's own command-line tool** — for example
 "Claude Code" or "Codex" — rather than this app, because the app uses those same
 public OAuth clients. This is also why the app is unofficial: the providers have
@@ -64,6 +69,7 @@ usage:
 |---|---|
 | Claude | `claude.com`, `platform.claude.com`, `api.anthropic.com` |
 | ChatGPT | `auth.openai.com`, `chatgpt.com` |
+| Copilot | `github.com`, `api.github.com` |
 | Grok | `auth.x.ai`, `cli-chat-proxy.grok.com` |
 | Cursor | `cursor.com`, `api2.cursor.sh` |
 | OpenRouter | `openrouter.ai` |

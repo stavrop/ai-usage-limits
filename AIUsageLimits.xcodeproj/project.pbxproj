@@ -24,6 +24,7 @@
 		47405B5F72BF05943DA0AD48 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1C74C3E88FA3290BEA3A2B /* OnboardingView.swift */; };
 		48C5C416890DF2B7A1CF36E3 /* GrokProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A56259CB032D4CC964B07 /* GrokProvider.swift */; };
 		4FD0F701145F380E6DF86A50 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984336640184004DD3FB71CA /* RootTabView.swift */; };
+		500CABEBF1A484D510C0C1D9 /* DeviceCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9606E8935283A4778931EF /* DeviceCodeView.swift */; };
 		504A49655AB21CCB332C7BF8 /* ProviderCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D82C24CB625B1B7D00698D1 /* ProviderCard.swift */; };
 		53B1F035EF07505D5E7D0513 /* ProviderSelectionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2973C422FBA4D9AC67493B00 /* ProviderSelectionIntent.swift */; };
 		54DAEDF567D16EE65AA31DD8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D0807D3ED48D0EF4D6BB80 /* ContentView.swift */; };
@@ -53,10 +54,12 @@
 		D82DBDA4528D195A72FF3726 /* ProviderSelectionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2973C422FBA4D9AC67493B00 /* ProviderSelectionIntent.swift */; };
 		DD003410F5BAD9FCDA979189 /* AIUsageLimitsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EC0AA5BC3EED61D3CFED83 /* AIUsageLimitsApp.swift */; };
 		DD0AC07262CCF3EB404259AC /* SupportPromptState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499117477802E7215AF07FD8 /* SupportPromptState.swift */; };
+		DE10B30D6A5E7334B599F3B7 /* CopilotProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76947A9898F4FA9B37DBFA2 /* CopilotProvider.swift */; };
 		DF79C91D88A706EF241AFD37 /* UsageProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 089469D1C7FF90CAA87B85E1 /* UsageProvider.swift */; };
 		E0570D44E269F19663011846 /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39B6EE602E6A9FB2FAB0CF1 /* TipJar.swift */; };
 		ED285EB30EB48F7C5CF97384 /* SupportPromptState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499117477802E7215AF07FD8 /* SupportPromptState.swift */; };
 		F3AB815908AB23B7AD08820E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F84F3C52382538B756D9F6B /* AboutView.swift */; };
+		F66D5A53A7DC570F25E0A5ED /* CopilotProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76947A9898F4FA9B37DBFA2 /* CopilotProvider.swift */; };
 		F7FFA950886C2F916A524B39 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5937CD34F9FFF6F7F0B81AAC /* SettingsView.swift */; };
 		F82A246FC46CB889411F177C /* ProviderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB44FBEE1D6C30AFFF12243 /* ProviderWidget.swift */; };
 /* End PBXBuildFile section */
@@ -126,7 +129,9 @@
 		D2945B1097D249A2CA396C55 /* UsageWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageWidget.swift; sourceTree = "<group>"; };
 		D6EC0AA5BC3EED61D3CFED83 /* AIUsageLimitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageLimitsApp.swift; sourceTree = "<group>"; };
 		DA0B210CC4708F23F5619061 /* OpenAIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIProvider.swift; sourceTree = "<group>"; };
+		DC9606E8935283A4778931EF /* DeviceCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCodeView.swift; sourceTree = "<group>"; };
 		F40BB47DCFF856629E8817EC /* TipJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarView.swift; sourceTree = "<group>"; };
+		F76947A9898F4FA9B37DBFA2 /* CopilotProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopilotProvider.swift; sourceTree = "<group>"; };
 		FB95C5A097E64189A7C9E6CC /* ProviderConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderConnector.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -135,6 +140,7 @@
 			isa = PBXGroup;
 			children = (
 				B4488BE0CB595849B07A974A /* APIKeyEntryView.swift */,
+				DC9606E8935283A4778931EF /* DeviceCodeView.swift */,
 				FB95C5A097E64189A7C9E6CC /* ProviderConnector.swift */,
 				21C705768D120E7BD53FC873 /* ProviderConnectRow.swift */,
 			);
@@ -153,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				9FDD5F68F84346BE52C50278 /* AnthropicProvider.swift */,
+				F76947A9898F4FA9B37DBFA2 /* CopilotProvider.swift */,
 				65918BD9C421E1E757350187 /* CredentialStore.swift */,
 				AEA1D815FC1FED6C9BAEB06B /* CursorProvider.swift */,
 				5E1A56259CB032D4CC964B07 /* GrokProvider.swift */,
@@ -306,7 +313,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					798F9F6A545773049A19F0A3 = {
 						DevelopmentTeam = NCZ7646BF7;
@@ -361,10 +368,12 @@
 				C04FBE162854F90C76F3DE5C /* AuthenticationNotesView.swift in Sources */,
 				6C028ACEDB7204A5A30487B7 /* Constants.swift in Sources */,
 				54DAEDF567D16EE65AA31DD8 /* ContentView.swift in Sources */,
+				DE10B30D6A5E7334B599F3B7 /* CopilotProvider.swift in Sources */,
 				222223266D5D4B09A70772CC /* CredentialStore.swift in Sources */,
 				9584868EE68CD662F9521FF8 /* CursorProvider.swift in Sources */,
 				5BB970F82665814CD934D3AD /* DashboardView.swift in Sources */,
 				3619F7A68A9E9A20831F1BB1 /* DemoData.swift in Sources */,
+				500CABEBF1A484D510C0C1D9 /* DeviceCodeView.swift in Sources */,
 				472D2F25B6A3B67D7447687B /* GrokProvider.swift in Sources */,
 				6EC27C55A04186BB32B9199D /* JSONFetch.swift in Sources */,
 				39756AEBE33B48B4E550E825 /* Links.swift in Sources */,
@@ -395,6 +404,7 @@
 			files = (
 				CE203C81C4F6CB6FAF49FCCA /* AnthropicProvider.swift in Sources */,
 				125D1E1DD1CEF1A77FAE18A9 /* Constants.swift in Sources */,
+				F66D5A53A7DC570F25E0A5ED /* CopilotProvider.swift in Sources */,
 				89D9DBE93F96F0348CB632DD /* CredentialStore.swift in Sources */,
 				2002D438DD8692B499B23EB9 /* CursorProvider.swift in Sources */,
 				CF4092C3B2E02E219AB30714 /* DemoData.swift in Sources */,

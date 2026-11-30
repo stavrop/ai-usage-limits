@@ -44,8 +44,8 @@ enum DemoData {
     /// One provider's sample reading.
     ///
     /// The buckets mirror the shape each service really returns — Claude's
-    /// 5-hour session plus its weekly window, ChatGPT's two windows, Grok's
-    /// credit period, Cursor's monthly requests, OpenRouter's credits with no
+    /// 5-hour session plus its weekly window, ChatGPT's two windows, Copilot's
+    /// monthly premium requests, Grok's credit period, Cursor's monthly requests, OpenRouter's credits with no
     /// window at all — so the demo shows the layout the user will actually get.
     /// The numbers are chosen to span the green/amber/red ramp.
     static func reading(_ provider: ProviderID, now: Date = Date()) -> ProviderUsage {
@@ -97,6 +97,18 @@ enum DemoData {
                 buckets: [
                     Bucket(id: "requests", label: "Requests", subtitle: "monthly plan",
                            percent: 74, resetsAt: at(everyHours: 24 * 28)),
+                ],
+                credits: nil,
+                accountLabel: accountLabel,
+                fetchedAt: now)
+
+        case .copilot:
+            return ProviderUsage(
+                provider: provider,
+                buckets: [
+                    Bucket(id: "premium_interactions", label: "Premium requests",
+                           subtitle: "171 of 300 this month",
+                           percent: 57, resetsAt: at(everyHours: 24 * 30)),
                 ],
                 credits: nil,
                 accountLabel: accountLabel,

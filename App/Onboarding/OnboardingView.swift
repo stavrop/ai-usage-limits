@@ -36,8 +36,8 @@ struct OnboardingView: View {
             icon: "gauge.with.dots.needle.67percent",
             tint: .orange,
             title: "AI Usage Limits",
-            subtitle: "See how much of your Claude, ChatGPT, Grok, Cursor and "
-                + "OpenRouter allowance you've used — and when each one resets — "
+            subtitle: "See how much of your Claude, ChatGPT, Copilot, Grok, Cursor "
+                + "and OpenRouter allowance you've used — and when each one resets — "
                 + "without opening a single dashboard."
         ) {
             VStack(alignment: .leading, spacing: 12) {
@@ -73,7 +73,8 @@ struct OnboardingView: View {
                                  + "or spends your allowance.")
                 FeatureRow(icon: "exclamationmark.triangle", tint: .orange,
                            title: "Unofficial",
-                           detail: "Not affiliated with Anthropic, OpenAI or OpenRouter. "
+                           detail: "Not affiliated with Anthropic, OpenAI, GitHub or the "
+                                 + "other providers. "
                                  + "Some usage endpoints are undocumented and may change.")
             }
         }
